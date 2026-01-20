@@ -1,0 +1,98 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="dashboard">
+  <div class="panel-left">
+    <div class="panel-head">
+      <h1>Devices</h1>
+      <button class="ghost" id="newDeviceBtn" type="button">Add Device</button>
+    </div>
+    <div class="device-grid">
+      {% for device in devices %}
+      {% set status = (statuses | selectattr('id', 'equalto', device.id) | list | first) %}
+      <article class="device-card" data-device-id="{{ device.id }}">
+        <div class="card-head">
+          <div>
+            <h3>{{ device.name or device.id }}</h3>
+            <div class="muted">{{ device.id }}</div>
+          </div>
+          <span class="status-badge {{ status.status if status else 'stopped' }}">
+            {{ status.status if status else 'stopped' }}
+          </span>
+        </div>
+        <div class="card-meta">
+          <div>Last start: {{ status.last_started_at if status else '' }}</div>
+          <div>Last stop: {{ status.last_stopped_at if status else '' }}</div>
+        </div>
+        <div class="card-actions">
+          <button class="primary" data-action="start">Start</button>
+          <button class="ghost" data-action="stop">Stop</button>
+          <button class="ghost" data-action="restart">Restart</button>
+          <button class="ghost" data-action="delete">Delete</button>
+          <a class="link" href="{{ url_for('device_detail', device_id=device.id) }}">Open</a>
+        </div>
+      </article>
+      {% else %}
+      <div class="empty">
+        No devices yet. Add one to start.
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="panel-right">
+    <div class="panel-head">
+      <h1>Live Logs</h1>
+      <div class="log-actions">
+        <button class="ghost small" type="button" data-action="scroll-up">Up</button>
+        <button class="ghost small" type="button" data-action="scroll-down">Down</button>
+        <button class="ghost" id="clearLogsBtn" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="log-view" id="logView">
+      <div class="log-empty" id="logEmpty">Select a device to view logs.</div>
+      <pre id="logStream"></pre>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="deviceModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Add Device</h2>
+      <button class="ghost" type="button" id="closeModalBtn">Close</button>
+    </div>
+    <form id="deviceForm" class="form-grid">
+      <label>
+        <span>Device ID (pad_code)</span>
+        <input type="text" name="id" placeholder="ACP123..." required />
+      </label>
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" placeholder="Device name" />
+      </label>
+      <div class="env-block full">
+        <span class="field-label">Env overrides</span>
+        <div class="env-list" data-env-list>
+          <div class="env-row">
+            <input type="text" name="env_key" list="envKeyOptions" placeholder="ENV_KEY" />
+            <input type="text" name="env_value" placeholder="value" />
+            <button class="ghost small" type="button" data-action="remove-env">Remove</button>
+            <div class="env-hint" data-env-hint></div>
+          </div>
+        </div>
+        <div class="env-actions">
+          <button class="ghost small" type="button" data-action="add-env">Add variable</button>
+        </div>
+      </div>
+      <div class="form-actions full">
+        <button class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.PANEL_POLL_INTERVAL = {{ poll_interval | default(1200) }};
+</script>
+{% endblock %}

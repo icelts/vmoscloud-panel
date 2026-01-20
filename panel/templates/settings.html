@@ -1,0 +1,179 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="settings">
+  <div class="panel-head">
+    <h1>Settings</h1>
+  </div>
+  {% if error %}
+  <div class="alert">{{ error }}</div>
+  {% endif %}
+  {% if success %}
+  <div class="alert success">{{ success }}</div>
+  {% endif %}
+  <form method="post" class="form-grid">
+    <label>
+      <span>Python path</span>
+      <input type="text" name="python_path" value="{{ config.runtime.python_path }}" placeholder="/usr/bin/python3" />
+    </label>
+    <label>
+      <span>Working directory</span>
+      <input type="text" name="working_dir" value="{{ config.runtime.working_dir }}" placeholder="/data/vmos" />
+    </label>
+    <label>
+      <span>Script path</span>
+      <input type="text" name="script_path" value="{{ config.runtime.script_path }}" placeholder="/data/vmos/vmos_cloud_client.py" />
+    </label>
+    <label class="full">
+      <span>Defaults JSON (merged into each device env)</span>
+      <textarea name="defaults_json" rows="18">{{ defaults_json }}</textarea>
+    </label>
+    <div class="full">
+      <button class="ghost small" type="button" id="importDefaultsBtn">Import from vmos.env</button>
+      <div class="muted">Overwrites the textarea; click Save to apply.</div>
+    </div>
+    <div class="panel-head section-space full">
+      <h2>Email API</h2>
+    </div>
+    <label>
+      <span>DB Engine</span>
+      {% set db_engine = config.email_db.engine %}
+      <select name="email_db_engine">
+        <option value="sqlite" {% if db_engine == 'sqlite' %}selected{% endif %}>sqlite</option>
+        <option value="mysql" {% if db_engine == 'mysql' %}selected{% endif %}>mysql</option>
+      </select>
+    </label>
+    <label>
+      <span>DB Host</span>
+      <input type="text" name="email_db_host" value="{{ config.email_db.mysql.host }}" />
+    </label>
+    <label>
+      <span>DB Port</span>
+      <input type="number" name="email_db_port" value="{{ config.email_db.mysql.port }}" />
+    </label>
+    <label>
+      <span>DB User</span>
+      <input type="text" name="email_db_user" value="{{ config.email_db.mysql.user }}" />
+    </label>
+    <label>
+      <span>DB Password</span>
+      <input type="password" name="email_db_password" placeholder="Leave blank to keep" />
+    </label>
+    <label>
+      <span>DB Name</span>
+      <input type="text" name="email_db_name" value="{{ config.email_db.mysql.database }}" />
+    </label>
+    <label>
+      <span>DB Charset</span>
+      <input type="text" name="email_db_charset" value="{{ config.email_db.mysql.charset }}" />
+    </label>
+    <label class="full">
+      <span>API token</span>
+      <input type="text" name="email_api_token" value="{{ config.email.api_token }}" />
+    </label>
+    <label>
+      <span>Default provider</span>
+      <select name="email_default_provider">
+        {% set current_provider = config.email.default_provider %}
+        <option value="auto" {% if current_provider == 'auto' %}selected{% endif %}>auto</option>
+        <option value="anymessage" {% if current_provider == 'anymessage' %}selected{% endif %}>anymessage</option>
+        <option value="hotmail007" {% if current_provider == 'hotmail007' %}selected{% endif %}>hotmail007</option>
+        <option value="lution" {% if current_provider == 'lution' %}selected{% endif %}>lution</option>
+      </select>
+    </label>
+    <label>
+      <span>Provider order (comma separated)</span>
+      <input type="text" name="email_provider_order" value="{{ config.email.provider_order | join(',') }}" />
+    </label>
+    <label>
+      <span>Activation link index</span>
+      <input type="number" name="email_link_index" value="{{ config.email.activation_link_index }}" />
+    </label>
+    <label>
+      <span>Poll timeout (s)</span>
+      <input type="number" name="email_poll_timeout_s" value="{{ config.email.poll_timeout_s }}" />
+    </label>
+    <label>
+      <span>Poll interval (s)</span>
+      <input type="number" name="email_poll_interval_s" value="{{ config.email.poll_interval_s }}" />
+    </label>
+    <div class="panel-head section-space full">
+      <h3>AnyMessage</h3>
+    </div>
+    <label class="full">
+      <span>Token</span>
+      <input type="text" name="anymessage_token" value="{{ config.email.providers.anymessage.token }}" />
+    </label>
+    <label>
+      <span>Site</span>
+      <input type="text" name="anymessage_site" value="{{ config.email.providers.anymessage.site }}" />
+    </label>
+    <label>
+      <span>Domain</span>
+      <input type="text" name="anymessage_domain" value="{{ config.email.providers.anymessage.domain }}" />
+    </label>
+    <label>
+      <span>Regex (optional)</span>
+      <input type="text" name="anymessage_regex" value="{{ config.email.providers.anymessage.regex }}" />
+    </label>
+    <label>
+      <span>Subject (optional)</span>
+      <input type="text" name="anymessage_subject" value="{{ config.email.providers.anymessage.subject }}" />
+    </label>
+    <div class="panel-head section-space full">
+      <h3>Hotmail007</h3>
+    </div>
+    <label class="full">
+      <span>Client key</span>
+      <input type="text" name="hotmail_client_key" value="{{ config.email.providers.hotmail007.client_key }}" />
+    </label>
+    <label>
+      <span>Mail type</span>
+      <input type="text" name="hotmail_mail_type" value="{{ config.email.providers.hotmail007.mail_type }}" />
+    </label>
+    <label>
+      <span>Quantity</span>
+      <input type="number" name="hotmail_quantity" value="{{ config.email.providers.hotmail007.quantity }}" />
+    </label>
+    <label>
+      <span>Folder</span>
+      <input type="text" name="hotmail_folder" value="{{ config.email.providers.hotmail007.folder }}" />
+    </label>
+    <div class="panel-head section-space full">
+      <h3>Lution</h3>
+    </div>
+    <label class="full">
+      <span>API key</span>
+      <input type="text" name="lution_api_key" value="{{ config.email.providers.lution.api_key }}" />
+    </label>
+    <label>
+      <span>Category</span>
+      <input type="text" name="lution_category" value="{{ config.email.providers.lution.category }}" />
+    </label>
+    <label>
+      <span>Quantity</span>
+      <input type="number" name="lution_quantity" value="{{ config.email.providers.lution.quantity }}" />
+    </label>
+    <label>
+      <span>Folder</span>
+      <input type="text" name="lution_folder" value="{{ config.email.providers.lution.folder }}" />
+    </label>
+    <div class="form-actions full">
+      <button class="ghost" type="submit" name="reset_email_token" value="1">Reset API token</button>
+    </div>
+    <div class="panel-head section-space full">
+      <h2>Login</h2>
+    </div>
+    <label>
+      <span>Username</span>
+      <input type="text" name="username" value="{{ config.auth.username }}" />
+    </label>
+    <label>
+      <span>New password</span>
+      <input type="password" name="new_password" />
+    </label>
+    <div class="form-actions full">
+      <button class="primary" type="submit">Save settings</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

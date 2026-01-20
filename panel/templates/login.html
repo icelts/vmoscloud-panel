@@ -1,0 +1,38 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VMOS Cloud Panel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="login-body">
+  <div class="ambient"></div>
+  <main class="login-wrap">
+    <section class="login-card">
+      <div class="login-hero">
+        <div class="brand">
+          <span class="brand-mark">VMOS</span>
+          <span class="brand-sub">Cloud Panel</span>
+        </div>
+        <p class="lead">Run multi-device sessions with live logs and clean control.</p>
+      </div>
+      <form method="post" class="login-form">
+        <label>
+          <span>Username</span>
+          <input type="text" name="username" autocomplete="username" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        {% if error %}
+        <div class="alert">{{ error }}</div>
+        {% endif %}
+        <button class="primary" type="submit">Sign in</button>
+        <div class="login-hint">Default: admin / admin</div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

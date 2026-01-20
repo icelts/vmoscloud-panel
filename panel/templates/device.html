@@ -1,0 +1,77 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="device-detail">
+  <div class="panel-left">
+    <div class="panel-head">
+      <h1>{{ device.name or device.id }}</h1>
+      <span class="status-badge {{ status.status }}">{{ status.status }}</span>
+    </div>
+    <div class="detail-meta">
+      <div><strong>ID:</strong> {{ device.id }}</div>
+      <div><strong>Last start:</strong> {{ status.last_started_at }}</div>
+      <div><strong>Last stop:</strong> {{ status.last_stopped_at }}</div>
+    </div>
+    <div class="card-actions">
+      <button class="primary" data-action="start" data-device-id="{{ device.id }}">Start</button>
+      <button class="ghost" data-action="stop" data-device-id="{{ device.id }}">Stop</button>
+      <button class="ghost" data-action="restart" data-device-id="{{ device.id }}">Restart</button>
+      <button class="ghost" data-action="delete" data-device-id="{{ device.id }}">Delete</button>
+    </div>
+
+    <div class="panel-head section-space">
+      <h2>Device env</h2>
+      <button class="ghost small" type="button" data-action="sync-env">Sync defaults</button>
+    </div>
+    <form id="envForm" class="form-grid">
+      <div class="env-block full">
+        <span class="field-label">Env variables</span>
+        <div class="env-list" data-env-list>
+          {% if env_items %}
+          {% for item in env_items %}
+          <div class="env-row">
+            <input type="text" name="env_key" list="envKeyOptions" placeholder="ENV_KEY" value="{{ item.key }}" />
+            <input type="text" name="env_value" placeholder="value" value="{{ item.value }}" />
+            <button class="ghost small" type="button" data-action="remove-env">Remove</button>
+            <div class="env-hint" data-env-hint></div>
+          </div>
+          {% endfor %}
+          {% else %}
+          <div class="env-row">
+            <input type="text" name="env_key" list="envKeyOptions" placeholder="ENV_KEY" />
+            <input type="text" name="env_value" placeholder="value" />
+            <button class="ghost small" type="button" data-action="remove-env">Remove</button>
+            <div class="env-hint" data-env-hint></div>
+          </div>
+          {% endif %}
+        </div>
+        <div class="env-actions">
+          <button class="ghost small" type="button" data-action="add-env">Add variable</button>
+        </div>
+      </div>
+      <div class="form-actions full">
+        <button class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+  <div class="panel-right">
+    <div class="panel-head">
+      <h1>Live Logs</h1>
+      <div class="log-actions">
+        <button class="ghost small" type="button" data-action="scroll-up">Up</button>
+        <button class="ghost small" type="button" data-action="scroll-down">Down</button>
+        <button class="ghost" id="clearLogsBtn" type="button" data-device-id="{{ device.id }}">Clear</button>
+      </div>
+    </div>
+    <div class="log-view">
+      <pre id="logStream" data-device-id="{{ device.id }}" data-log-index="{{ log_index }}"></pre>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.PANEL_POLL_INTERVAL = {{ poll_interval | default(1200) }};
+  window.PANEL_DEVICE_ID = "{{ device.id }}";
+</script>
+{% endblock %}

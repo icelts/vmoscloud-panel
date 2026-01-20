@@ -1,0 +1,97 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "VMOS Cloud Panel" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient"></div>
+  {% if show_nav is not defined or show_nav %}
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">VMOS</span>
+      <span class="brand-sub">Cloud Panel</span>
+    </div>
+    <nav class="nav">
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('accounts_page') }}">Accounts</a>
+      <a href="{{ url_for('settings') }}">Settings</a>
+      <form method="post" action="{{ url_for('logout') }}">
+        <button class="ghost" type="submit">Log out</button>
+      </form>
+    </nav>
+  </header>
+  {% endif %}
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+  <datalist id="envKeyOptions">
+    <option value="VMOS_ACCESS_KEY_ID"></option>
+    <option value="VMOS_SECRET_ACCESS_KEY"></option>
+    <option value="VMOS_PAD_CODE"></option>
+    <option value="VMOS_HOST"></option>
+    <option value="VMOS_TIMEOUT_S"></option>
+    <option value="VMOS_COUNTRY_CODE"></option>
+    <option value="VMOS_REAL_PHONE_TEMPLATE_ID"></option>
+    <option value="VMOS_REPLACEMENT_REAL_ADI_FLAG"></option>
+    <option value="VMOS_EXCLUDE_REAL_PHONE_TEMPLATE_IDS"></option>
+    <option value="VMOS_TARGET_APP_URL"></option>
+    <option value="VMOS_TARGET_APP_NAME"></option>
+    <option value="VMOS_TARGET_APP_PACKAGE"></option>
+    <option value="VMOS_AUTOO_URL"></option>
+    <option value="VMOS_AUTOO_APP_NAME"></option>
+    <option value="VMOS_AUTOO_PACKAGE"></option>
+    <option value="VMOS_AUTOO_CONFIG_PATH"></option>
+    <option value="VMOS_PROXY_API_TEMPLATE"></option>
+    <option value="VMOS_PROXY_TOKEN"></option>
+    <option value="VMOS_PROXY_HOST"></option>
+    <option value="VMOS_PROXY_PORT"></option>
+    <option value="VMOS_PROXY_ACCOUNT"></option>
+    <option value="VMOS_PROXY_PASSWORD"></option>
+    <option value="VMOS_PROXY_TYPE"></option>
+    <option value="VMOS_PROXY_MODE"></option>
+    <option value="VMOS_PROXY_NAME"></option>
+    <option value="VMOS_PROXY_METHOD"></option>
+    <option value="VMOS_PROXY_RESET_URL"></option>
+    <option value="VMOS_SMART_IP_COUNTRY"></option>
+    <option value="VMOS_SMART_IP_IP"></option>
+    <option value="VMOS_SMART_IP_LOC"></option>
+    <option value="VMOS_SMART_IP_CITY"></option>
+    <option value="VMOS_SMART_IP_REGION"></option>
+    <option value="VMOS_SMART_IP_TIMEZONE"></option>
+    <option value="VMOS_SMART_IP_WAIT_S"></option>
+    <option value="VMOS_SMART_IP_IGNORE_FAIL"></option>
+    <option value="VMOS_SKIP_SMART_IP_CHECK"></option>
+    <option value="VMOS_SWITCH_PROXY"></option>
+    <option value="VMOS_PROXY_MIN_INTERVAL_S"></option>
+    <option value="VMOS_PROXY_TIMEOUT_S"></option>
+    <option value="VMOS_PANEL_URL"></option>
+    <option value="VMOS_CALLBACK_PATH"></option>
+    <option value="VMOS_CALLBACK_TOKEN"></option>
+    <option value="VMOS_CALLBACK_EVENT"></option>
+    <option value="VMOS_POLL_INTERVAL_S"></option>
+    <option value="VMOS_READY_TIMEOUT_S"></option>
+    <option value="VMOS_NEW_PHONE_TIMEOUT_S"></option>
+    <option value="VMOS_INSTALL_TIMEOUT_S"></option>
+    <option value="VMOS_LOOP_DELAY_S"></option>
+    <option value="VMOS_MAX_CYCLES"></option>
+    <option value="VMOS_LIST_CLOUD_FILES"></option>
+    <option value="VMOS_CLOUD_FILES_LIMIT"></option>
+    <option value="VMOS_SKIP_AUTOO_WAIT"></option>
+    <option value="VMOS_LANGUAGE"></option>
+    <option value="VMOS_LANGUAGE_COUNTRY"></option>
+  </datalist>
+  <template id="envRowTemplate">
+    <div class="env-row">
+      <input type="text" name="env_key" list="envKeyOptions" placeholder="ENV_KEY" />
+      <input type="text" name="env_value" placeholder="value" />
+      <button class="ghost small" type="button" data-action="remove-env">Remove</button>
+      <div class="env-hint" data-env-hint></div>
+    </div>
+  </template>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

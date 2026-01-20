@@ -1,0 +1,51 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<section class="accounts">
+  <div class="panel-head">
+    <h1>Accounts</h1>
+    <form class="status-filter" method="get">
+      <label>
+        <span>Status</span>
+        <input type="text" name="status" value="{{ status }}" placeholder="activated" />
+      </label>
+      <button class="ghost" type="submit">Filter</button>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table class="accounts-table">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Username</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Provider</th>
+          <th>Activation Link</th>
+          <th>Token</th>
+          <th>2FA</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in accounts %}
+        <tr>
+          <td class="mono">{{ item.email }}</td>
+          <td>{{ item.username or '' }}</td>
+          <td>{{ item.phone or '' }}</td>
+          <td>{{ item.status or '' }}</td>
+          <td>{{ item.provider or '' }}</td>
+          <td class="mono">{{ item.activation_link or '' }}</td>
+          <td class="mono">{{ item.token or '' }}</td>
+          <td class="mono">{{ item.twofa_secret or '' }}</td>
+          <td>{{ item.updated_at_str }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="muted">No accounts found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
